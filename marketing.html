@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبر نسبة وعيك في البيئة التسويقية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131c;color:#f7f2e8;font-family:Tahoma,Arial,sans-serif;padding:22px}
+main{max-width:720px;margin:24px auto;background:#1a2030;border:1px solid #b89550;border-radius:18px;padding:24px}
+h1{color:#e8c779;font-size:25px;text-align:center;line-height:1.6}
+.q{padding:17px 0;border-bottom:1px solid #394153}p{font-weight:bold;line-height:1.8}
+label{display:block;background:#252e40;padding:12px;border-radius:10px;margin:9px 0;cursor:pointer}
+input{margin-left:8px;accent-color:#d6ad5b}
+button{background:#d6ad5b;color:#151515;border:0;border-radius:10px;padding:14px 22px;font-size:17px;font-weight:bold;margin-top:20px;width:100%;cursor:pointer}
+#result{font-size:22px;text-align:center;color:#f2d58e;margin-top:20px;font-weight:bold}
+</style></head>
+<body><main>
+<h1>أولاً: اختبر نسبة وعيك في البيئة التسويقية</h1>
+<form id="quiz">
+<section class="q"><p>السؤال 1: ما الهدف الأساسي من التسويق؟</p>
+<label><input type="radio" name="q1" value="a">أ. زيادة الإعلانات فقط.</label>
+<label><input type="radio" name="q1" value="b">ب. جذب العملاء والتعرف على احتياجاتهم.</label>
+<label><input type="radio" name="q1" value="c">ج. زيادة عدد الموظفين.</label></section>
+<section class="q"><p>السؤال 2: كيف تتعامل مع عميل غير راضٍ عن الخدمة؟</p>
+<label><input type="radio" name="q2" value="a">أ. أتجاهل شكواه.</label>
+<label><input type="radio" name="q2" value="b">ب. أستمع إليه وأحاول مساعدته.</label>
+<label><input type="radio" name="q2" value="c">ج. أطلب منه المغادرة.</label></section>
+<section class="q"><p>السؤال 3: لماذا يجب على الموظف معرفة احتياجات العملاء؟</p>
+<label><input type="radio" name="q3" value="a">أ. لتقديم خدمات تناسب توقعاتهم.</label>
+<label><input type="radio" name="q3" value="b">ب. لتقليل التواصل معهم.</label>
+<label><input type="radio" name="q3" value="c">ج. لتقليل جودة الخدمة.</label></section>
+<section class="q"><p>السؤال 4: ما التصرف الصحيح عند فشل حملة تسويقية؟</p>
+<label><input type="radio" name="q4" value="a">أ. الاستمرار دون تغيير.</label>
+<label><input type="radio" name="q4" value="b">ب. إلقاء اللوم على الآخرين.</label>
+<label><input type="radio" name="q4" value="c">ج. معرفة أسباب الفشل والعمل على تحسين الحملة.</label></section>
+<section class="q"><p>السؤال 5: كيف يساهم الموظف في تحسين صورة المنشأة؟</p>
+<label><input type="radio" name="q5" value="a">أ. بحسن التعامل مع العملاء وتمثيل المنشأة بصورة إيجابية.</label>
+<label><input type="radio" name="q5" value="b">ب. بالاهتمام بمهامه فقط دون مراعاة الآخرين.</label>
+<label><input type="radio" name="q5" value="c">ج. بتجاهل ملاحظات العملاء.</label></section>
+<button type="button" onclick="grade()">اعرض نتيجتي</button>
+</form><div id="result" aria-live="polite"></div></main>
+<script>
+function grade(){const answers={q1:'b',q2:'b',q3:'a',q4:'c',q5:'a'};let score=0,answered=0;for(const [q,a] of Object.entries(answers)){const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;if(v.value===a)score++;}}const r=document.getElementById('result');if(answered<5){r.textContent='يرجى الإجابة عن جميع الأسئلة أولاً.';return;}r.textContent='نتيجتك: '+(score*20)+'% ('+score+' من 5 إجابات صحيحة)';}
+</script></body></html>
